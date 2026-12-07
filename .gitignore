@@ -15,4 +15,4 @@ __pycache__/
 # Thumbs.db och desktop.ini: Windows skapar de här filerna av sig själv i mappar.
 # De är Windows motsvarighet till .DS_Store och har inget med vår kod att göra.
 Thumbs.db
-desktop.ini
+desktop.ini.DS_Store
