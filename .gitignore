@@ -1,0 +1,18 @@
+# Allt som står i den här filen struntar Git i.
+# Filerna finns kvar på datorn och syns i VS Code,
+# men de committas inte och hamnar aldrig i Git-historiken eller på GitHub.
+# Det vi ignorerar är automatiska, personliga för varje dator och onödiga,
+# och har därför ingenting i ett gemensamt repo att göra.
+
+# __pycache__: Python skapar den här mappen av sig själv när programmet körs.
+# Den är bara till för den egna datorn, så den ska inte in i repot.
+__pycache__/
+
+# .DS_Store: Mac skapar den här filen av sig själv i varje mapp.
+# Den sparar bara hur mappen visas i Finder och har inget med vår kod att göra.
+.DS_Store
+
+# Thumbs.db och desktop.ini: Windows skapar de här filerna av sig själv i mappar.
+# De är Windows motsvarighet till .DS_Store och har inget med vår kod att göra.
+Thumbs.db
+desktop.ini
