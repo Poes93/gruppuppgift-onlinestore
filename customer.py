@@ -23,6 +23,8 @@ class Customer:
         self.main_category = main_category
         self.customer_since = customer_since
         self.last_order_date = last_order_date
+        if self.returns_count > self.orders_count:
+            raise InvalidCustomerDataError("Antal returer får inte vara fler än antal order.")
 
     @property
     def name(self):
@@ -73,6 +75,28 @@ class Customer:
         if number < 0:
             raise InvalidCustomerDataError("Antal returer får inte vara negativt.")
         self._returns_count = number    
+
+    @property
+    def total_spend(self):
+        return self._total_spend
+
+    @total_spend.setter
+    def total_spend(self, value):
+        try:
+            number = float(value)
+        except ValueError:
+            raise InvalidCustomerDataError(f"Totalt köp måste vara ett tal: {value!r}")
+        if number < 0:
+            raise InvalidCustomerDataError("Totalt köp får inte vara negativt.")
+        self._total_spend = number
+
+    @property
+    def return_rate(self):
+        if self.orders_count == 0:
+            return 0.0
+        return self.returns_count / self.orders_count
+
+                
         
 
 
@@ -85,4 +109,11 @@ if __name__ == "__main__":
     print(ali.city)
     print(ali.orders_count)
     print(ali.orders_count + 1)
+    print(ali.total_spend + 100)
+    print(ali.return_rate)
+    try:
+        Customer("N021", "Test Testsson", "Stockholm", "2", "3", "500",
+                 "organic", "tröjor", "2026-01-01", "2026-02-01")
+    except InvalidCustomerDataError as error:
+        print(error)
 
