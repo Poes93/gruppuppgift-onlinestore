@@ -1,12 +1,4 @@
-# Kunddata
-# Exporterad från e-handelsplattformen (t.ex. Magento): kunduppgifter, order, returer och kanal.
-# Utöver de sex fält som uppgiften kräver har vi lagt till channel, main_category, customer_since och last_order_date.
-# De gör det lättare att skilja kunderna åt, rikta kampanjerna och hitta värdefulla insikter.
-# OBS: rader som börjar med # är kommentarer och hoppas över när filen läses in.
-
 customer_id,name,city,orders_count,returns_count,total_spend,channel,main_category,customer_since,last_order_date
-
-# Krävda kunder enligt uppgiften (testfallen i tema-3-natbutiken.md)
 N001,Ali Karimi,Uppsala,6,5,3120.50,tiktok,byxor,2025-09-03,2026-11-15
 N002,Johan Ek,Göteborg,2,1,900.00,meta,byxor,2026-08-10,2026-11-02
 N003,Sara Lindqvist,Malmö,10,4,6000.00,direct,skor,2024-04-18,2026-11-20
@@ -14,8 +6,6 @@ N004,Erik Nyström,Stockholm,1,1,6000.00,paid_search,jackor,2026-06-05,2026-06-0
 N005,Lena Forsberg,Västerås,1,0,399.00,organic,accessoarer,2026-10-22,2026-10-22
 N006,Amira Hassan,Göteborg,0,0,0.00,organic,ingen,2026-11-30,
 N007,Oskar Berg,Stockholm,3,1,900.00,direct,tröjor,2025-11-12,2026-09-14
-
-# Egna kunder, så att varje segment får fem kunder
 N008,Maja Öberg,Stockholm,12,1,8450.00,email,jackor,2023-02-14,2026-11-28
 N009,Elin Sjöberg,Lund,4,3,1800.00,tiktok,klänningar,2026-03-21,2026-11-25
 N010,Mikael Strand,Stockholm,8,4,5200.00,meta,byxor,2025-05-30,2026-12-01
