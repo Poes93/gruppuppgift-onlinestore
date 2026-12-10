@@ -12,6 +12,7 @@ class Customer:
     def __init__(self, customer_id, name, city, orders_count, returns_count, total_spend,
                  channel, main_category, customer_since, last_order_date):
         
+        
         self.customer_id = customer_id
         self.name = name
         self.city = city
@@ -23,6 +24,58 @@ class Customer:
         self.customer_since = customer_since
         self.last_order_date = last_order_date
 
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, value):
+        text = value.strip() if isinstance(value, str) else ""
+        if not text:
+            raise InvalidCustomerDataError("Namnet får inte vara tomt.")
+        self._name = text
+
+    @property
+    def customer_id(self):
+        return self._customer_id
+
+    @customer_id.setter
+    def customer_id(self, value):
+        text = value.strip() if isinstance(value, str) else ""
+        if not text:
+            raise InvalidCustomerDataError("Kund-id får inte vara tomt.")
+        self._customer_id = text
+
+    @property
+    def orders_count(self):
+        return self._orders_count
+
+    @orders_count.setter
+    def orders_count(self, value):
+        try:
+            number = int(value)
+        except ValueError:
+            raise InvalidCustomerDataError(f"Antal order måste vara ett heltal: {value!r}")
+        if number < 0:
+            raise InvalidCustomerDataError("Antal order får inte vara negativt.")
+        self._orders_count = number
+
+    @property
+    def returns_count(self):
+        return self._returns_count
+
+    @returns_count.setter
+    def returns_count(self, value):
+        try:
+            number = int(value)
+        except ValueError:
+            raise InvalidCustomerDataError(f"Antal returer måste vara ett heltal: {value!r}")
+        if number < 0:
+            raise InvalidCustomerDataError("Antal returer får inte vara negativt.")
+        self._returns_count = number    
+        
+
+
 
 # 3. Test
 if __name__ == "__main__":
@@ -31,4 +84,5 @@ if __name__ == "__main__":
     print(ali.name)
     print(ali.city)
     print(ali.orders_count)
+    print(ali.orders_count + 1)
 
