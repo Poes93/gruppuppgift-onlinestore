@@ -96,6 +96,8 @@ class Customer:
             return 0.0
         return self.returns_count / self.orders_count
 
+    def __str__(self):
+        return f"{self.customer_id}: {self.name} ({self.city}) – {self.orders_count} order, {self.returns_count} returer"
                 
         
 
@@ -103,17 +105,34 @@ class Customer:
 
 # 3. Test
 if __name__ == "__main__":
-    ali = Customer("N002", "Ali Karimi", "Uppsala", "6", "5", "3120.50",    
-                   "tiktok", "byxor", "2025-09-03", "2026-11-15")
-    print(ali.name)
-    print(ali.city)
-    print(ali.orders_count)
-    print(ali.orders_count + 1)
-    print(ali.total_spend + 100)
-    print(ali.return_rate)
+    sara = Customer("N005", "Sara Lindqvist", "Malmö", "10", "4", "6000.00",
+                    "direct", "skor", "2024-04-18", "2026-11-20")
+    print(sara.name)
+    print(sara.city)
+    print(sara.orders_count)
+    print(sara.orders_count + 1)
+    print(sara.total_spend + 100)
+    print(sara.return_rate)
+    print(sara)
     try:
-        Customer("N021", "Test Testsson", "Stockholm", "2", "3", "500",
+        Customer("N021", "Ogiltig Kund", "Stockholm", "2", "3", "500",
+                 "organic", "tröjor", "2026-01-01", "2026-02-01")
+    except InvalidCustomerDataError as error:
+        print(error)
+    try:
+        Customer("N022", "", "Stockholm", "2", "1", "500",
                  "organic", "tröjor", "2026-01-01", "2026-02-01")
     except InvalidCustomerDataError as error:
         print(error)
 
+    try:
+        Customer("N023", "Ogiltig Kund", "Stockholm", "abc", "1", "500",
+                 "organic", "tröjor", "2026-01-01", "2026-02-01")
+    except InvalidCustomerDataError as error:
+        print(error)
+
+    try:
+        Customer("N024", "Ogiltig Kund", "Stockholm", "2", "1", "-500",
+                 "organic", "tröjor", "2026-01-01", "2026-02-01")
+    except InvalidCustomerDataError as error:
+        print(error)
