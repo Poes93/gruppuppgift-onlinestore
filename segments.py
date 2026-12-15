@@ -1,3 +1,9 @@
+# segments.py
+# Delar in kunderna i kampanjsegment enligt reglerna i temat.
+# Basklassen Segment innehåller det som alla segment har gemensamt: namn, beskrivning och kampanjtext.
+# Varje subklass har en egen matches() som svarar True eller False för en kund.
+# Campaign prövar segmenten i ordning, och första träff gäller. Övriga ligger sist och tar resten.
+
 class Segment:
     """Basklass för alla segment: namn, beskrivning och kampanjtext.
     Varje subklass ärver detta och har en egen matches()."""
