@@ -19,3 +19,7 @@ N017,Ahmed Yusuf,Göteborg,3,2,1400.00,tiktok,byxor,2026-07-01,2026-11-29
 N018,Karin Ström,Stockholm,1,0,690.00,paid_search,skor,2026-11-05,2026-11-05
 N019,Linnea Dahl,Uppsala,7,1,5600.00,affiliate,klänningar,2023-11-30,2026-08-14
 N020,Gustav Ek,Linköping,5,2,2400.00,direct,tröjor,2024-08-22,2026-11-11
+N021,Ogiltig Kund,Stockholm,2,3,500.00,organic,tröjor,2026-01-01,2026-02-01
+N022,,Stockholm,2,1,500.00,organic,tröjor,2026-01-01,2026-02-01
+N023,Ogiltig Kund,Stockholm,abc,1,500.00,organic,tröjor,2026-01-01,2026-02-01
+N024,Ogiltig Kund,Stockholm,2,1,-500.00,organic,tröjor,2026-01-01,2026-02-01
