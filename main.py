@@ -13,6 +13,7 @@ DEFAULT_FILE = "data/customers.csv"
 def load_customers(campaign):
    """Frågar efter filnamn och läser in kunderna."""
    filename = input(f"Filnamn (Enter = {DEFAULT_FILE}): ").strip()
+   print()
    if filename == "":
        filename = DEFAULT_FILE
    try:
@@ -24,6 +25,7 @@ def load_customers(campaign):
    except OSError as error:
        print("Fel:", error)
    else:
+       print()
        print(f"Läste in {len(campaign.customers)} kunder, {skipped} rader hoppades över.")
 
 # ========== [AXEL] VAL 2: Visar hur många kunder det är i varje segment. En for-loop skriver ut ett segment i taget.
@@ -40,6 +42,7 @@ def choose_segment(campaign):
    for number, segment in enumerate(campaign.segments, start=1):
        print(f"{number}. {segment.name} ({segment.campaign_text})")
    choice = input("Välj segment: ").strip()
+   print()
    if choice.isdigit() and 1 <= int(choice) <= len(campaign.segments):
        return campaign.segments[int(choice) - 1]
    print("Ogiltigt val.")
@@ -82,6 +85,7 @@ def main():
        print("4. Skriv kampanjlista")
        print("0. Avsluta")
        menu_choice = input("Val: ").strip()
+       print()
        # ========== [ANDERS] MENYVAL: Med if och elif kollar vi vilken siffra man skrev. Varje val kör en egen del av programmet.
        if menu_choice == "1":
            load_customers(campaign)
