@@ -9,7 +9,7 @@ from customer import InvalidCustomerDataError
 # ========== STANDARDFIL: Trycker man Enter läses kundfilen customers.csv.
 DEFAULT_FILE = "data/customers.csv"
 
-# ========== VAL 1: Läser in kundfilen. Blir det fel visas ett meddelande i stället för att programmet kraschar.
+# ========== VAL 1: Läser in kundfilen. Här är try och except, så felen fångas i stället för att programmet kraschar.
 def load_customers(campaign):
    """Frågar efter filnamn och läser in kunderna."""
    filename = input(f"Filnamn (Enter = {DEFAULT_FILE}): ").strip()
@@ -74,7 +74,7 @@ def write_campaign_list(campaign):
 # ========== MAIN: Här startar programmet. Campaign skapas och håller ihop allt.
 def main():
    campaign = Campaign()
-   # ========== MENY-LOOPEN: Menyn visas om och om igen tills man väljer 0.
+   # ========== MENY-LOOPEN: Det här är en while True-loop. Menyn visas om och om igen tills man väljer 0.
    while True:
        print("\n1. Läs in kundfil")
        print("2. Visa antal per segment")
@@ -82,7 +82,7 @@ def main():
        print("4. Skriv kampanjlista")
        print("0. Avsluta")
        menu_choice = input("Val: ").strip()
-       # ========== MENYVAL: Varje val i menyn kör en egen del av programmet.
+       # ========== MENYVAL: Med if och elif kollar vi vilken siffra man skrev. Varje val kör en egen del av programmet.
        if menu_choice == "1":
            load_customers(campaign)
        elif menu_choice == "2":
