@@ -3,10 +3,13 @@ Här finns bara menyn och inmatning/utskrift. Själva logiken (segment, inläsni
 filskrivning) ligger i Campaign. Felen kastas där och fångas här, så att
 programmet aldrig kraschar av en dålig fil.
 """
+# ========== IMPORT: hämtar Campaign och vårt eget fel från de andra filerna ==========
 from campaign import Campaign
 from customer import InvalidCustomerDataError
+# ========== STANDARDFIL: trycker man Enter läses data/customers.csv ==========
 DEFAULT_FILE = "data/customers.csv"
 
+# ========== VAL 1: LÄS IN KUNDFIL - try/except fångar felen så programmet inte kraschar ==========
 def load_customers(campaign):
    """Frågar efter filnamn och läser in kunderna."""
    filename = input(f"Filnamn (Enter = {DEFAULT_FILE}): ").strip()
@@ -23,6 +26,7 @@ def load_customers(campaign):
    else:
        print(f"Läste in {len(campaign.customers)} kunder, {skipped} rader hoppades över.")
 
+# ========== VAL 2: VISA ANTAL KUNDER PER SEGMENT ==========
 def show_counts(campaign):
    """Skriver ut hur många kunder som hamnade i varje segment."""
    counts = campaign.count_per_segment()
@@ -30,6 +34,7 @@ def show_counts(campaign):
        print(f"{name}: {counts[name]}")
    print(f"Totalt: {len(campaign.customers)}")
 
+# ========== HJÄLPFUNKTION: VÄLJ SEGMENT 1-4 (används av val 3 och 4) ==========
 def choose_segment(campaign):
    """Låter användaren välja segment. Returnerar segmentet, eller None vid ogiltigt val."""
    for number, segment in enumerate(campaign.segments, start=1):
@@ -40,6 +45,7 @@ def choose_segment(campaign):
    print("Ogiltigt val.")
    return None
 
+# ========== VAL 3: LISTA KUNDERNA I ETT SEGMENT ==========
 def list_segment(campaign):
    """Listar kunderna i ett valt segment."""
    segment = choose_segment(campaign)
@@ -51,6 +57,7 @@ def list_segment(campaign):
    for customer in customers:
        print(customer)
 
+# ========== VAL 4: SKRIV KAMPANJLISTA TILL EN CSV-FIL ==========
 def write_campaign_list(campaign):
    """Skriver en kampanjlista för ett valt segment till en CSV-fil."""
    segment = choose_segment(campaign)
@@ -90,5 +97,6 @@ def main():
        else:
            print("Ogiltigt val.")
 
+# ========== STARTKNAPPEN: kör main() när man skriver python3 main.py ==========
 if __name__ == "__main__":
    main()
