@@ -1,17 +1,13 @@
-# segments.py
-# Delar in kunderna i kampanjsegment enligt reglerna i temat.
-# Basklassen Segment innehåller det som alla segment har gemensamt: namn, beskrivning och kampanjtext.
-# Varje subklass har en egen matches() som svarar True eller False för en kund.
-# Campaign prövar segmenten i ordning, och första träff gäller. Övriga ligger sist och tar resten.
 
+# ========== PUNKT 2: BASKLASS ==========
 class Segment:
     """Basklass för alla segment: namn, beskrivning och kampanjtext.
     Varje subklass ärver detta och har en egen matches()."""
 
     def __init__(self, name, description, campaign_text):
-        self.name = name                    # t.ex. "Engångskund"
-        self.description = description      # regeln, t.ex. "exakt 1 order"
-        self.campaign_text = campaign_text  # kampanjen, t.ex. "Rabatt på andra köpet"
+        self.name = name
+        self.description = description
+        self.campaign_text = campaign_text
 
     def matches(self, customer):
         """Ingen egen regel här. Varje subklass svarar True eller False."""
@@ -22,15 +18,14 @@ class Segment:
         return f"{self.name} - {self.description}"
 
 
+# ========== PUNKT 2: SUBKLASSER (ARV) - ÄRVER FRÅN Segment ==========
 class FrequentReturner(Segment):
     """Minst 2 order och returandel minst 0.5."""
 
     def __init__(self, name, description, campaign_text):
-        # Skickar vidare till basklassen, som sparar värdena.
         super().__init__(name, description, campaign_text)
 
     def matches(self, customer):
-        # return_rate räknas ut i Customer. >= eftersom gränsen är inklusive.
         if customer.orders_count >= 2 and customer.return_rate >= 0.5:
             return True
         else:
@@ -70,11 +65,9 @@ class OtherCustomer(Segment):
         super().__init__(name, description, campaign_text)
 
     def matches(self, customer):
-        # Alla kunder passar här.
         return True
 
 
-# Körs bara med "python segments.py", inte när campaign.py importerar filen.
 if __name__ == "__main__":
     segments = [
         FrequentReturner("Flitig returnerare", "minst 2 order och returandel minst 0,5", "Storleksguide, ingen rabatt"),

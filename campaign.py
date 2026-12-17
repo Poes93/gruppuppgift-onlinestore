@@ -9,6 +9,7 @@ COLUMNS = [
 
 class Campaign:
     def __init__(self):
+        # ========== PUNKT 2: KOMPOSITION - Campaign HAR segment och kunder ==========
         self.segments = [
             FrequentReturner("Flitig returnerare", "minst 2 order och returandel minst 0,5", "Storleksguide, ingen rabatt"),
             OneTimeBuyer("Engångskund", "exakt 1 order", "Rabatt på andra köpet"),
@@ -20,6 +21,7 @@ class Campaign:
 
     def segment_for(self, customer):
         """Returnerar första segmentet som matchar kunden."""
+        # ========== PUNKT 3: POLYMORFISM - samma metod matches på alla segment ==========
         for segment in self.segments:
             if segment.matches(customer):
                 return segment
@@ -76,6 +78,7 @@ class Campaign:
                 customer = Customer(row[0], row[1], row[2], row[3], row[4], row[5],
                                     row[6], row[7], row[8], row[9])
                 self.customers.append(customer)
+            # ========== CATCH: HÄR FÅNGAS FELEN FRÅN customer.py (RAISE 1-9) ==========
             except InvalidCustomerDataError as error:
                 print(f"Rad {row_number} hoppade över: {error}")
                 skipped += 1
