@@ -14,11 +14,11 @@ def load_customers(campaign):
        filename = DEFAULT_FILE
    try:
        skipped = campaign.load_csv(filename)
-   except FileNotFoundError as error:         # filen finns inte
+   except FileNotFoundError as error:
        print("Fel:", error)
-   except InvalidCustomerDataError as error:  # fel rubrikrad
+   except InvalidCustomerDataError as error:
        print("Fel:", error)
-   except OSError as error:                   # övriga fel vid läsning
+   except OSError as error:
        print("Fel:", error)
    else:
        print(f"Läste in {len(campaign.customers)} kunder, {skipped} rader hoppades över.")
@@ -35,8 +35,6 @@ def choose_segment(campaign):
    for number, segment in enumerate(campaign.segments, start=1):
        print(f"{number}. {segment.name} ({segment.campaign_text})")
    choice = input("Välj segment: ").strip()
-   # isdigit() först så att int() inte kraschar på text. Kontrollen 1 <= ... behövs
-   # eftersom 0 annars blir index -1, vilket i Python är sista segmentet.
    if choice.isdigit() and 1 <= int(choice) <= len(campaign.segments):
        return campaign.segments[int(choice) - 1]
    print("Ogiltigt val.")
@@ -58,7 +56,6 @@ def write_campaign_list(campaign):
    segment = choose_segment(campaign)
    if segment is None:
        return
-   # Filnamnet byggs av segmentnamnet: "Flitig returnerare" -> kampanj_flitig_returnerare.csv
    filename = "kampanj_" + segment.name.lower().replace(" ", "_") + ".csv"
    try:
        count = campaign.write_list(segment.name, filename)
@@ -67,8 +64,10 @@ def write_campaign_list(campaign):
    else:
        print(f"Skrev {count} kunder till {filename}.")
 
+# ========== MAIN: HÄR STARTAR PROGRAMMET - Campaign skapas ==========
 def main():
    campaign = Campaign()
+   # ========== MENY-LOOPEN: visar menyn om och om igen tills man väljer 0 ==========
    while True:
        print("\n1. Läs in kundfil")
        print("2. Visa antal per segment")
@@ -76,6 +75,7 @@ def main():
        print("4. Skriv kampanjlista")
        print("0. Avsluta")
        menu_choice = input("Val: ").strip()
+       # ========== MENYVAL: varje val anropar en funktion ==========
        if menu_choice == "1":
            load_customers(campaign)
        elif menu_choice == "2":
@@ -90,6 +90,5 @@ def main():
        else:
            print("Ogiltigt val.")
 
-# Menyn startar bara när filen körs direkt, inte när någon importerar den
 if __name__ == "__main__":
    main()
