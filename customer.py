@@ -20,11 +20,11 @@ class Customer:
         self.last_order_date = last_order_date
 
         if self.returns_count > self.orders_count:
-            # ========== RAISE 1 AV 9: FLER RETURER ÄN ORDER ==========
+            # ========== RAISE 1 AV 9: Fler returer än order går inte, så felet kastas här.
             raise InvalidCustomerDataError("Antal returer får inte vara fler än antal order.")
 
 
-    # ========== PUNKT 2: PROPERTY - vakten för name ==========
+    # ========== PROPERTY: En vakt som kollar värdet innan det sparas, till exempel att namnet inte är tomt.
     @property
     def name(self):
         return self._name
@@ -33,7 +33,7 @@ class Customer:
     def name(self, value):
         text = value.strip() if isinstance(value, str) else ""
         if not text:
-            # ========== RAISE 2 AV 9: TOMT NAMN ==========
+            # ========== RAISE 2 AV 9: Ett tomt namn går inte, så felet kastas här.
             raise InvalidCustomerDataError("Namnet får inte vara tomt.")
         self._name = text
 
@@ -45,7 +45,7 @@ class Customer:
     def customer_id(self, value):
         text = value.strip() if isinstance(value, str) else ""
         if not text:
-            # ========== RAISE 3 AV 9: TOMT KUND-ID ==========
+            # ========== RAISE 3 AV 9: Ett tomt kund-id går inte, så felet kastas här.
             raise InvalidCustomerDataError("Kund-id får inte vara tomt.")
         self._customer_id = text
 
@@ -58,10 +58,10 @@ class Customer:
         try:
             number = int(value)
         except ValueError:
-            # ========== RAISE 4 AV 9: ANTAL ORDER ÄR INTE ETT HELTAL ==========
+            # ========== RAISE 4 AV 9: Står det text i stället för en siffra kastas felet här.
             raise InvalidCustomerDataError(f"Antal order måste vara ett heltal: {value!r}")
         if number < 0:
-            # ========== RAISE 5 AV 9: ANTAL ORDER ÄR NEGATIVT ==========
+            # ========== RAISE 5 AV 9: Negativt antal order går inte, så felet kastas här.
             raise InvalidCustomerDataError("Antal order får inte vara negativt.")
         self._orders_count = number
 
@@ -74,10 +74,10 @@ class Customer:
         try:
             number = int(value)
         except ValueError:
-            # ========== RAISE 6 AV 9: ANTAL RETURER ÄR INTE ETT HELTAL ==========
+            # ========== RAISE 6 AV 9: Står det text i stället för en siffra kastas felet här.
             raise InvalidCustomerDataError(f"Antal returer måste vara ett heltal: {value!r}")
         if number < 0:
-            # ========== RAISE 7 AV 9: ANTAL RETURER ÄR NEGATIVT ==========
+            # ========== RAISE 7 AV 9: Negativt antal returer går inte, så felet kastas här.
             raise InvalidCustomerDataError("Antal returer får inte vara negativt.")
         self._returns_count = number
 
@@ -90,10 +90,10 @@ class Customer:
         try:
             number = float(value)
         except ValueError:
-            # ========== RAISE 8 AV 9: TOTALT KÖP ÄR INTE ETT TAL ==========
+            # ========== RAISE 8 AV 9: Står det text i stället för ett belopp kastas felet här.
             raise InvalidCustomerDataError(f"Totalt köp måste vara ett tal: {value!r}")
         if number < 0:
-            # ========== RAISE 9 AV 9: TOTALT KÖP ÄR NEGATIVT ==========
+            # ========== RAISE 9 AV 9: Ett negativt belopp går inte, så felet kastas här.
             raise InvalidCustomerDataError("Totalt köp får inte vara negativt.")
         self._total_spend = number
 

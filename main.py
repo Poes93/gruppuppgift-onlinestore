@@ -3,13 +3,13 @@ Här finns bara menyn och inmatning/utskrift. Själva logiken (segment, inläsni
 filskrivning) ligger i Campaign. Felen kastas där och fångas här, så att
 programmet aldrig kraschar av en dålig fil.
 """
-# ========== IMPORT: hämtar Campaign och vårt eget fel från de andra filerna ==========
+# ========== IMPORT: Här hämtar vi det vi behöver från de andra filerna.
 from campaign import Campaign
 from customer import InvalidCustomerDataError
-# ========== STANDARDFIL: trycker man Enter läses data/customers.csv ==========
+# ========== STANDARDFIL: Trycker man Enter läses kundfilen customers.csv.
 DEFAULT_FILE = "data/customers.csv"
 
-# ========== VAL 1: LÄS IN KUNDFIL - try/except fångar felen så programmet inte kraschar ==========
+# ========== VAL 1: Läser in kundfilen. Blir det fel visas ett meddelande i stället för att programmet kraschar.
 def load_customers(campaign):
    """Frågar efter filnamn och läser in kunderna."""
    filename = input(f"Filnamn (Enter = {DEFAULT_FILE}): ").strip()
@@ -26,7 +26,7 @@ def load_customers(campaign):
    else:
        print(f"Läste in {len(campaign.customers)} kunder, {skipped} rader hoppades över.")
 
-# ========== VAL 2: VISA ANTAL KUNDER PER SEGMENT ==========
+# ========== VAL 2: Visar hur många kunder det är i varje segment.
 def show_counts(campaign):
    """Skriver ut hur många kunder som hamnade i varje segment."""
    counts = campaign.count_per_segment()
@@ -34,7 +34,7 @@ def show_counts(campaign):
        print(f"{name}: {counts[name]}")
    print(f"Totalt: {len(campaign.customers)}")
 
-# ========== HJÄLPFUNKTION: VÄLJ SEGMENT 1-4 (används av val 3 och 4) ==========
+# ========== HJÄLPFUNKTION: Här väljer man segment 1 till 4. Används av val 3 och 4.
 def choose_segment(campaign):
    """Låter användaren välja segment. Returnerar segmentet, eller None vid ogiltigt val."""
    for number, segment in enumerate(campaign.segments, start=1):
@@ -45,7 +45,7 @@ def choose_segment(campaign):
    print("Ogiltigt val.")
    return None
 
-# ========== VAL 3: LISTA KUNDERNA I ETT SEGMENT ==========
+# ========== VAL 3: Visar kunderna i det segment man väljer.
 def list_segment(campaign):
    """Listar kunderna i ett valt segment."""
    segment = choose_segment(campaign)
@@ -57,7 +57,7 @@ def list_segment(campaign):
    for customer in customers:
        print(customer)
 
-# ========== VAL 4: SKRIV KAMPANJLISTA TILL EN CSV-FIL ==========
+# ========== VAL 4: Sparar kunderna i segmentet till en kampanjlista.
 def write_campaign_list(campaign):
    """Skriver en kampanjlista för ett valt segment till en CSV-fil."""
    segment = choose_segment(campaign)
@@ -71,10 +71,10 @@ def write_campaign_list(campaign):
    else:
        print(f"Skrev {count} kunder till {filename}.")
 
-# ========== MAIN: HÄR STARTAR PROGRAMMET - Campaign skapas ==========
+# ========== MAIN: Här startar programmet. Campaign skapas och håller ihop allt.
 def main():
    campaign = Campaign()
-   # ========== MENY-LOOPEN: visar menyn om och om igen tills man väljer 0 ==========
+   # ========== MENY-LOOPEN: Menyn visas om och om igen tills man väljer 0.
    while True:
        print("\n1. Läs in kundfil")
        print("2. Visa antal per segment")
@@ -82,7 +82,7 @@ def main():
        print("4. Skriv kampanjlista")
        print("0. Avsluta")
        menu_choice = input("Val: ").strip()
-       # ========== MENYVAL: varje val anropar en funktion ==========
+       # ========== MENYVAL: Varje val i menyn kör en egen del av programmet.
        if menu_choice == "1":
            load_customers(campaign)
        elif menu_choice == "2":
@@ -97,6 +97,6 @@ def main():
        else:
            print("Ogiltigt val.")
 
-# ========== STARTKNAPPEN: kör main() när man skriver python3 main.py ==========
+# ========== STARTKNAPPEN: Det här gör att programmet startar när man skriver python3 main.py.
 if __name__ == "__main__":
    main()

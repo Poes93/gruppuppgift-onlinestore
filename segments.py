@@ -1,5 +1,5 @@
 
-# ========== PUNKT 2: BASKLASS ==========
+# ========== BASKLASS: Segment är grunden. Här finns det som alla segment delar: namn, beskrivning och kampanjtext.
 class Segment:
     """Basklass för alla segment: namn, beskrivning och kampanjtext.
     Varje subklass ärver detta och har en egen matches()."""
@@ -9,6 +9,7 @@ class Segment:
         self.description = description
         self.campaign_text = campaign_text
 
+    # ========== MATCHES I BASKLASSEN: Varje segment får frågan: passar kunden här? Svaret är ja eller nej.
     def matches(self, customer):
         """Ingen egen regel här. Varje subklass svarar True eller False."""
         return False
@@ -18,7 +19,7 @@ class Segment:
         return f"{self.name} - {self.description}"
 
 
-# ========== PUNKT 2: SUBKLASSER (ARV) - ÄRVER FRÅN Segment ==========
+# ========== SUBKLASSER: De fyra segmenten ärver från Segment. Var och en har sin egen regel.
 class FrequentReturner(Segment):
     """Minst 2 order och returandel minst 0.5."""
 
